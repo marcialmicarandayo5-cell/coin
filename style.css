@@ -1,0 +1,96 @@
+:root {
+  --bg: #f3f5f7; --card: #ffffff; --ink: #14202b; --muted: #5d6b78;
+  --line: #d9e0e6; --accent: #0b5cad; --accent-ink: #ffffff; --soft: #e8f0f9;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10161c; --card: #18212a; --ink: #e8eef3; --muted: #9aa8b5;
+    --line: #2b3844; --accent: #6cb0f2; --accent-ink: #0c1218; --soft: #1d2b3a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px 48px; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 560px; margin: 0 auto; }
+h1 { font: 600 1.6rem/1.2 Georgia, "Times New Roman", serif; margin: 8px 0 4px; }
+h2 { font-size: 1rem; margin: 0; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tabs button {
+  flex: 1; padding: 10px 8px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--ink); font: inherit; cursor: pointer;
+}
+.tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+section, .history {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+}
+section[hidden] { display: none; }
+.history { margin-top: 16px; }
+
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 460px) { .fields { grid-template-columns: 1fr; } }
+label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: 4px; }
+label.check { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; }
+input[type="checkbox"] { width: 18px; height: 18px; }
+select, textarea {
+  width: 100%; padding: 10px; font: inherit; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+}
+textarea { resize: vertical; }
+
+.actions { margin-top: 18px; text-align: center; }
+button.primary {
+  padding: 12px 28px; font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px;
+}
+button.primary:disabled { opacity: .55; cursor: default; }
+button.link { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; padding: 0; }
+
+/* Coin */
+.coin {
+  width: 160px; height: 160px; margin: 8px auto 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font: 600 1.6rem/1 Georgia, "Times New Roman", serif;
+  background: var(--soft); color: var(--accent); border: 6px solid var(--accent);
+}
+.coin.flipping { animation: flip .7s ease-in-out; }
+@keyframes flip { to { transform: rotateY(900deg); } }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0 0; }
+.stats div { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+.stats dt { font-size: .8rem; color: var(--muted); }
+.stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Dice */
+.dice-out { margin-top: 20px; text-align: center; }
+.dice-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; }
+.die {
+  min-width: 52px; padding: 10px 8px; border-radius: 10px; font-weight: 600; font-size: 1.2rem;
+  background: var(--soft); border: 2px solid var(--accent); font-variant-numeric: tabular-nums;
+}
+.total { font: 600 3rem/1 Georgia, "Times New Roman", serif; color: var(--accent); }
+.total small { font: 400 1rem system-ui, sans-serif; color: var(--muted); margin-left: 6px; }
+
+/* Wheel */
+.wheel-wrap { position: relative; max-width: 360px; margin: 20px auto 0; }
+.wheel-wrap canvas { width: 100%; height: auto; display: block; }
+.pointer {
+  position: absolute; top: -6px; left: 50%; transform: translateX(-50%); z-index: 1;
+  border-left: 12px solid transparent; border-right: 12px solid transparent;
+  border-top: 22px solid var(--ink);
+}
+.winner { text-align: center; font: 600 1.6rem/1.3 Georgia, "Times New Roman", serif; color: var(--accent); margin: 16px 0 0; min-height: 2em; overflow-wrap: anywhere; }
+
+/* History */
+.history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.history ol { margin: 0; padding-left: 22px; }
+.history li { padding: 2px 0; overflow-wrap: anywhere; }
+.history .empty { color: var(--muted); list-style: none; margin-left: -22px; }
+
+@media (prefers-reduced-motion: reduce) { .coin.flipping { animation: none; } }

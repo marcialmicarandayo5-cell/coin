@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Decision Maker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Random Decision Maker</h1>
+  <p class="sub">Flip a coin, roll dice, or spin a wheel to settle it.</p>
+
+  <div class="tabs" role="group" aria-label="Choose a tool">
+    <button data-tab="coin" aria-pressed="true">Coin</button>
+    <button data-tab="dice" aria-pressed="false">Dice</button>
+    <button data-tab="wheel" aria-pressed="false">Pick from list</button>
+  </div>
+
+  <!-- Coin -->
+  <section id="panel-coin">
+    <div class="coin" id="coin" aria-live="polite">?</div>
+    <div class="actions"><button class="primary" id="flip-btn">Flip coin</button></div>
+    <dl class="stats">
+      <div><dt>Heads</dt><dd id="heads-count">0</dd></div>
+      <div><dt>Tails</dt><dd id="tails-count">0</dd></div>
+    </dl>
+  </section>
+
+  <!-- Dice -->
+  <section id="panel-dice" hidden>
+    <div class="fields">
+      <div><label for="dice-count">Number of dice</label>
+        <select id="dice-count"></select></div>
+      <div><label for="dice-sides">Sides per die</label>
+        <select id="dice-sides">
+          <option value="4">d4</option><option value="6" selected>d6</option><option value="8">d8</option>
+          <option value="10">d10</option><option value="12">d12</option><option value="20">d20</option>
+          <option value="100">d100</option>
+        </select></div>
+    </div>
+    <div class="actions"><button class="primary" id="roll-btn">Roll dice</button></div>
+    <div id="dice-out" class="dice-out" aria-live="polite"></div>
+  </section>
+
+  <!-- Wheel -->
+  <section id="panel-wheel" hidden>
+    <label for="options">Options (one per line, up to 24)</label>
+    <textarea id="options" rows="5" placeholder="Pizza&#10;Burgers&#10;Sushi"></textarea>
+    <label class="check"><input type="checkbox" id="remove-picked"> Remove an option after it is picked</label>
+    <div class="wheel-wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheel" width="360" height="360" aria-label="Spinning wheel of your options"></canvas>
+    </div>
+    <div class="actions"><button class="primary" id="spin-btn">Spin the wheel</button></div>
+    <p class="winner" id="winner" aria-live="polite"></p>
+  </section>
+
+  <aside class="history">
+    <div class="history-head"><h2>Recent results</h2><button id="clear-btn" class="link">Clear</button></div>
+    <ol id="history"></ol>
+  </aside>
+</main>
+<script src="script.js" defer></script>
+</body>
+</html>
